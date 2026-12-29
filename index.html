@@ -576,25 +576,37 @@
       object-position: 50% 32%;
     }
 
-    .hero__media-caption {
+    .hero__instagram {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
-      bottom: auto;
-      left: 1rem;
+      top: 0.85rem;
+      right: 0.85rem;
       z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
+      display: grid;
+      place-items: center;
+      width: var(--tap);
+      height: var(--tap);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.3);
       color: #ffffff;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
     }
 
-    .hero__media-caption span:last-child {
-      letter-spacing: 0.04em;
+    .hero__instagram:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(0, 0, 0, 0.58);
+    }
+
+    .hero__instagram svg {
+      width: 1.15rem;
+      height: 1.15rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .hero__copy {
@@ -1648,13 +1660,6 @@
         background: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, 0.78) 100%);
       }
 
-      .hero__media-caption {
-        top: auto;
-        right: 1rem;
-        bottom: 1rem;
-        left: 1rem;
-      }
-
       .hero__copy {
         grid-column: 1;
         grid-row: 1;
@@ -2481,7 +2486,7 @@
       }
     }
 
-    /* C-024 · videos inline en sus tarjetas */
+    /* C-024 · contenedor de tarjetas de video */
     .video-shell {
       position: relative;
       min-width: 0;
@@ -2491,16 +2496,37 @@
       display: none !important;
     }
 
-    .work-card__player {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      overflow: hidden;
-      border-radius: var(--radius-md);
+    /* C-038 · reproductor a pantalla completa */
+    .video-stage {
+      position: fixed;
+      top: 0;
+      right: auto;
+      bottom: auto;
+      left: 50%;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0 0 0 -50vw;
+      padding: 0;
+      border: 0;
       background: #000000;
+      color: #ffffff;
+      overflow: hidden;
     }
 
-    .work-card__player iframe {
+    .video-stage[open] {
+      display: block;
+    }
+
+    .video-stage::backdrop {
+      background: transparent;
+    }
+
+    .video-stage__frame {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
@@ -2508,17 +2534,17 @@
       background: #000000;
     }
 
-    .work-card__close {
+    .video-stage__close {
       position: absolute;
-      top: 0.7rem;
-      right: 0.7rem;
+      top: max(0.9rem, env(safe-area-inset-top));
+      right: max(0.9rem, env(safe-area-inset-right));
       z-index: 2;
       display: grid;
       place-items: center;
       width: var(--tap);
       height: var(--tap);
       padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       border-radius: 50%;
       background: rgba(0, 0, 0, 0.72);
       color: #ffffff;
@@ -2530,9 +2556,9 @@
       backdrop-filter: blur(12px);
     }
 
-    .work-card__close:hover {
-      border-color: rgba(255, 255, 255, 0.6);
-      background: rgba(0, 0, 0, 0.86);
+    .video-stage__close:hover {
+      border-color: rgba(255, 255, 255, 0.65);
+      background: rgba(0, 0, 0, 0.9);
     }
 
     /* C-036 · emparejamiento tipográfico */
@@ -2562,13 +2588,37 @@
         font-size: 0.75rem;
       }
     }
+
+    /* C-039 · portada móvil: imagen completa primero, texto al hacer scroll */
+    @media (max-width: 767px) {
+      .hero__layout {
+        justify-content: flex-start;
+        padding-block: 0;
+      }
+
+      .hero__media {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        width: 100vw;
+        height: calc(100vh - var(--header-h));
+        height: calc(100svh - var(--header-h));
+        margin-left: calc(50% - 50vw);
+        transform: none;
+      }
+
+      .hero__copy {
+        padding-block: clamp(1.75rem, 6vw, 2.5rem) 1.5rem;
+      }
+    }
   </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <div class="ambient" aria-hidden="true">
-    <video class="ambient__video" muted loop playsinline preload="metadata" poster="./assets/fondo-humo-seda-poster.jpg" tabindex="-1">
+    <video class="ambient__video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="./assets/fondo-humo-seda-poster.jpg" tabindex="-1">
       <source src="./assets/fondo-humo-seda.mp4" type="video/mp4">
     </video>
     <span class="ambient__grain"></span>
@@ -2612,10 +2662,9 @@
         <span class="hero__orbit" aria-hidden="true"></span>
         <figure class="hero__media">
           <img class="hero__image" src="./assets/Foto-cumpleaños.jpg" alt="Retrato editorial de cumpleaños: una mujer con vestido rojo sentada entre globos rojos y plateados, con globos metálicos con el número 19" width="898" height="1200" loading="eager" fetchpriority="high" decoding="async">
-          <figcaption class="hero__media-caption">
-            <span>@anjomonsalvefilm</span>
-            <span>Foto</span>
-          </figcaption>
+          <a class="hero__instagram" href="https://www.instagram.com/anjomonsalvefilm/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de Anjo Monsalve Film">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
         </figure>
 
         <div class="hero__copy">
@@ -3150,6 +3199,11 @@
   </dialog>
   <p class="sr-only" id="cart-announcement" aria-live="polite"></p>
 
+  <dialog class="video-stage" id="video-stage" aria-label="Reproductor de video">
+    <iframe class="video-stage__frame" id="video-stage-frame" title="Reproductor de video de YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <button class="video-stage__close" id="video-stage-close" type="button" aria-label="Cerrar video"><span aria-hidden="true">×</span></button>
+  </dialog>
+
   <dialog class="media-dialog" id="photo-dialog" aria-labelledby="photo-dialog-title">
     <button class="media-dialog__close" type="button" aria-label="Cerrar visor de fotos" data-close-dialog><span aria-hidden="true">×</span></button>
     <figure class="photo-lightbox">
@@ -3205,7 +3259,6 @@
         button.addEventListener('click', function () {
           if (button.getAttribute('aria-pressed') === 'true') return;
 
-          closeInlineVideo(false);
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
           if (typeof document.startViewTransition === 'function' && !reduce) {
@@ -3301,16 +3354,12 @@
       const photoDialogImage = document.getElementById('photo-dialog-image');
       const photoDialogTitle = document.getElementById('photo-dialog-title');
       const photoDialogMeta = document.getElementById('photo-dialog-meta');
-      const videoCards = workCards.filter(function (card) {
-        return card.dataset.kind === 'video';
-      });
+      const videoStage = document.getElementById('video-stage');
+      const videoStageFrame = document.getElementById('video-stage-frame');
+      const videoStageClose = document.getElementById('video-stage-close');
       let lastTrigger = null;
-      let activeInlineVideo = null;
-      let inlinePlayerSequence = 0;
-
-      videoCards.forEach(function (card) {
-        card.setAttribute('aria-expanded', 'false');
-      });
+      let lastVideoTrigger = null;
+      let lastVideoShouldFocus = true;
 
       function lockScroll() {
         root.classList.add('is-locked');
@@ -3413,68 +3462,76 @@
         animateDialogIn(photoDialog);
       }
 
-      function openInlineVideo(card) {
+      function videoStageInset(rect) {
+        const top = Math.max(0, Math.min(window.innerHeight, rect.top));
+        const right = Math.max(0, Math.min(window.innerWidth, window.innerWidth - rect.right));
+        const bottom = Math.max(0, Math.min(window.innerHeight, window.innerHeight - rect.bottom));
+        const left = Math.max(0, Math.min(window.innerWidth, rect.left));
+        return 'inset(' + top + 'px ' + right + 'px ' + bottom + 'px ' + left + 'px round 20px)';
+      }
+
+      function openVideoStage(card) {
+        if (!videoStage || !videoStageFrame) return;
+
         const titleElement = card.querySelector('.work-card__title');
         const title = titleElement ? titleElement.textContent.trim() : 'Video';
         const id = getYouTubeId(card.getAttribute('href'));
-        const shell = card.closest('.video-shell');
+        if (!id) return;
 
-        if (!id || !shell) return;
+        lastVideoTrigger = card;
+        lastVideoShouldFocus = true;
+        videoStage.setAttribute('aria-label', 'Video: ' + title);
+        videoStageFrame.title = title;
+        videoStageFrame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+        videoStage.showModal();
+        lockScroll();
 
-        closeInlineVideo(false);
+        if (!reducedMotion && typeof videoStage.animate === 'function') {
+          const media = card.querySelector('.work-card__media');
+          if (media) {
+            videoStage.animate([
+              { clipPath: videoStageInset(media.getBoundingClientRect()) },
+              { clipPath: 'inset(0px round 0px)' }
+            ], { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+          }
+        }
 
-        const player = document.createElement('div');
-        player.className = 'work-card__player';
-        player.id = 'inline-video-player-' + (inlinePlayerSequence += 1);
-        player.setAttribute('role', 'group');
-        player.setAttribute('aria-label', 'Reproductor de video: ' + title);
-
-        const frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
-        frame.title = title;
-        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-        frame.setAttribute('allowfullscreen', '');
-        frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-
-        const close = document.createElement('button');
-        close.type = 'button';
-        close.className = 'work-card__close';
-        close.setAttribute('aria-label', 'Cerrar video: ' + title);
-        close.innerHTML = '<span aria-hidden="true">×</span>';
-        close.addEventListener('click', function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-          closeInlineVideo(true);
-        });
-
-        player.append(frame, close);
-        shell.append(player);
-        card.classList.add('is-playing');
-        card.setAttribute('aria-expanded', 'true');
-        card.setAttribute('aria-controls', player.id);
-        activeInlineVideo = { card: card, player: player, frame: frame };
-        close.focus({ preventScroll: true });
+        if (videoStageClose) videoStageClose.focus({ preventScroll: true });
       }
 
-      function closeInlineVideo(restoreFocus) {
-        if (!activeInlineVideo) return;
-        const current = activeInlineVideo;
-        activeInlineVideo = null;
+      function closeVideoStage(restoreFocus, immediate) {
+        if (!videoStage || !videoStage.open) return;
+        if (videoStage.dataset.closing === 'true') return;
 
-        if (current.frame) {
-          current.frame.src = 'about:blank';
+        lastVideoShouldFocus = restoreFocus !== false;
+
+        if (immediate || reducedMotion || typeof videoStage.animate !== 'function' || !lastVideoTrigger) {
+          if (typeof videoStage.close === 'function') videoStage.close();
+          return;
         }
 
-        if (current.player && current.player.parentNode) {
-          current.player.remove();
+        const media = lastVideoTrigger.querySelector('.work-card__media');
+        if (!media) {
+          if (typeof videoStage.close === 'function') videoStage.close();
+          return;
         }
 
-        if (current.card) {
-          current.card.classList.remove('is-playing');
-          current.card.setAttribute('aria-expanded', 'false');
-          current.card.removeAttribute('aria-controls');
-          if (restoreFocus) current.card.focus({ preventScroll: true });
-        }
+        videoStage.dataset.closing = 'true';
+        const animation = videoStage.animate([
+          { clipPath: 'inset(0px round 0px)' },
+          { clipPath: videoStageInset(media.getBoundingClientRect()) }
+        ], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+        let finished = false;
+        const finish = function () {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(fallback);
+          delete videoStage.dataset.closing;
+          if (typeof videoStage.close === 'function') videoStage.close();
+          animation.cancel();
+        };
+        const fallback = window.setTimeout(finish, 360);
+        animation.onfinish = finish;
       }
 
       document.querySelectorAll('.work-card').forEach(function (card) {
@@ -3484,13 +3541,8 @@
 
           event.preventDefault();
           if (card.dataset.kind === 'video') {
-            if (activeInlineVideo && activeInlineVideo.card === card) {
-              closeInlineVideo(true);
-            } else {
-              openInlineVideo(card);
-            }
+            openVideoStage(card);
           } else {
-            closeInlineVideo(false);
             openPhotoDialog(card);
           }
         });
@@ -3515,12 +3567,28 @@
         });
       });
 
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && activeInlineVideo) {
-          event.preventDefault();
-          closeInlineVideo(true);
+      if (videoStage) {
+        if (videoStageClose) {
+          videoStageClose.addEventListener('click', function () {
+            closeVideoStage(true);
+          });
         }
-      });
+
+        videoStage.addEventListener('cancel', function (event) {
+          event.preventDefault();
+          closeVideoStage(true);
+        });
+
+        videoStage.addEventListener('close', function () {
+          unlockScroll();
+          if (videoStageFrame) videoStageFrame.src = 'about:blank';
+          if (lastVideoTrigger) {
+            if (lastVideoShouldFocus) lastVideoTrigger.focus({ preventScroll: true });
+            lastVideoTrigger = null;
+            lastVideoShouldFocus = true;
+          }
+        });
+      }
 
       const floatingCta = document.querySelector('.floating-wa');
       const hero = document.querySelector('.hero');
@@ -4031,7 +4099,7 @@
       }
 
       window.addEventListener('pagehide', function () {
-        closeInlineVideo(false);
+        closeVideoStage(false, true);
       });
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4061,13 +4129,39 @@
       updateHeroParallax();
 
       const ambientVideo = document.querySelector('.ambient__video');
-      if (ambientVideo && !reducedMotion) {
-        const ambientPlay = ambientVideo.play();
-        if (ambientPlay && typeof ambientPlay.catch === 'function') ambientPlay.catch(function () {});
+      if (ambientVideo) {
+        if (reducedMotion) {
+          ambientVideo.pause();
+          ambientVideo.removeAttribute('autoplay');
+        } else {
+          ambientVideo.muted = true;
+          ambientVideo.defaultMuted = true;
+          ambientVideo.playsInline = true;
+
+          const startAmbient = function () {
+            if (document.hidden || !ambientVideo.paused) return;
+            const ambientPlay = ambientVideo.play();
+            if (ambientPlay && typeof ambientPlay.catch === 'function') ambientPlay.catch(function () {});
+          };
+
+          ambientVideo.addEventListener('loadeddata', startAmbient, { once: true });
+          ambientVideo.addEventListener('canplay', startAmbient, { once: true });
+          document.addEventListener('pointerdown', startAmbient, { passive: true });
+          document.addEventListener('touchstart', startAmbient, { passive: true });
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) startAmbient();
+          });
+          startAmbient();
+        }
       }
 
       if ('IntersectionObserver' in window && !reducedMotion) {
         const revealTargets = Array.from(document.querySelectorAll('.section__title, .section__lead, .section-label, .compare-panel, .step, .work-card, .service-row, .plan, .policy, .contact__inner > *'));
+
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          const heroCopy = document.querySelector('.hero__copy');
+          if (heroCopy) revealTargets.unshift(heroCopy);
+        }
 
         if (revealTargets.length) {
           revealTargets.forEach(function (element) {

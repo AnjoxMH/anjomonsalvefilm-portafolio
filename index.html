@@ -14,7 +14,7 @@
   <meta property="og:image:alt" content="Retrato editorial de cumpleaños: una mujer con vestido rojo sentada entre globos rojos y plateados, con globos metálicos con el número 19">
   <link rel="icon" type="image/svg+xml" href="./assets/logo-oscuro.svg">
   <link rel="preload" as="image" href="./assets/Foto-cumpleaños.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..800&amp;family=Roboto:ital,wght@0,400..700;1,400..700&amp;display=swap">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <style>
     :root {
@@ -38,10 +38,10 @@
       --section-y: 4.5rem;
       --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
-      --font-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
-      --display: clamp(2.15rem, 4.5vw, 5.4rem);
-      --heading: clamp(1.85rem, 3.7vw, 4.4rem);
+      --font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+      --font-body: "Roboto", "Helvetica Neue", Arial, sans-serif;
+      --display: clamp(1.8rem, 3.7vw, 3.3rem);
+      --heading: clamp(1.5rem, 2.8vw, 2.5rem);
       --body: clamp(1rem, 1.1vw, 1.125rem);
       --radius-sm: 0.875rem;
       --radius-md: 1.25rem;
@@ -105,9 +105,9 @@
     .serif {
       margin: 0;
       font-family: var(--font-display);
-      font-weight: 500;
-      line-height: 0.98;
-      letter-spacing: -0.025em;
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
 
@@ -327,18 +327,11 @@
     }
 
     .accent {
-      position: relative;
-      font-style: italic;
+      font-style: normal;
     }
 
     .accent::after {
-      content: "";
-      position: absolute;
-      right: 0.03em;
-      bottom: -0.06em;
-      left: 0;
-      height: 0.07em;
-      background: var(--red);
+      display: none;
     }
 
     .site-header {
@@ -742,10 +735,10 @@
     }
 
     .hero__title {
-      max-width: 18ch;
+      max-width: 22ch;
       font-size: var(--display);
-      line-height: 0.98;
-      letter-spacing: -0.035em;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
     }
 
     .hero__line {
@@ -816,10 +809,10 @@
       margin-bottom: 1.25rem;
       color: var(--muted);
       font-family: var(--font-body);
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       font-weight: 600;
       line-height: 1.2;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
@@ -833,12 +826,12 @@
     .section__title {
       max-width: 60rem;
       font-size: var(--heading);
-      line-height: 0.98;
-      letter-spacing: -0.03em;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
     }
 
     .section__lead {
-      max-width: 39rem;
+      max-width: 35rem;
       margin-top: 1.25rem;
       color: var(--ink-soft);
       font-family: var(--font-body);
@@ -2755,20 +2748,23 @@
       --text-xs: 0.8125rem;
       --text-sm: 0.875rem;
       --text-base: 1rem;
-      --text-title: clamp(1.125rem, 1.8vw, 1.5rem);
-      --text-price: 2rem;
+      --text-title: clamp(1.125rem, 1.7vw, 1.375rem);
+      --text-price: clamp(1.625rem, 2.2vw, 2rem);
     }
 
     .brand,
+    .cart-count,
+    .mobile-menu__badge {
+      font-size: var(--text-xs);
+    }
+
     .section-label,
     .step__index,
     .stat__label,
     .work-card__tag,
     .plan__badge,
-    .plan__delivery,
-    .cart-count,
-    .mobile-menu__badge {
-      font-size: var(--text-xs);
+    .plan__delivery {
+      font-size: var(--text-sm);
     }
 
     .skip-link,
@@ -3009,6 +3005,37 @@
       .compare-panel:hover {
         box-shadow: none;
       }
+    }
+
+    /* C-046 · Montserrat + Roboto: pesos, medida de lectura y H1 para 320 */
+    .plan__price,
+    .service-row__price,
+    .service-row__price--text,
+    .policy summary,
+    .stat__value,
+    .work-card__title,
+    .cart-drawer__total strong {
+      font-weight: 600;
+    }
+
+    .policy__content {
+      max-width: 38rem;
+    }
+
+    @media (max-width: 374px) {
+      :root {
+        --display: clamp(1.5625rem, 7.8vw, 1.8rem);
+        --heading: clamp(1.375rem, 6.4vw, 1.5rem);
+      }
+    }
+
+    /* C-047 · menos ornamento: sin aro orbital, acentos decorativos ni guiones de sección */
+    .hero__orbit {
+      display: none;
+    }
+
+    .section-label::before {
+      display: none;
     }
   </style>
 </head>
